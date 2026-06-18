@@ -1,0 +1,890 @@
+/* =========================
+   FONT FACE
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('../fonts/ClashGrotesk-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aonic Med';
+  src:
+    url('../fonts/Aonic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================
+   TAILWIND v4 IMPORT
+========================= */
+
+@import "tailwindcss";
+
+/* =========================
+   DESIGN TOKENS
+========================= */
+
+@theme {
+  --color-violet: #6B53FF;
+  --color-midnight-blue: #2C2652;
+  --color-yellow: #F5D74F;
+  --color-tomato: #E3544C;
+  --color-soft-tomato: #FCEEED;
+  --color-black: #28384F;
+  --color-white: #ffffff;
+
+  --font-urbanist: "Urbanist", sans-serif;
+  --font-clash: "Clash Grotesk", sans-serif;
+  --font-aonic: 'Aonic Med';
+}
+
+/* =========================
+   BASE LAYOUT
+========================= */
+
+.container {
+  max-width: 1535px;
+  width: 100%;
+  margin: auto;
+  padding-inline: 20px;
+}
+
+@media (max-width:640px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 100%;
+  font-family: 'Clash Grotesk';
+  overflow-x: hidden;
+}
+
+/* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+img,
+picture,
+video,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* =========================
+   UTILITIES
+========================= */
+
+.section-padding {
+  padding-block: 96px;
+}
+
+@media (max-width:1024px) {
+  .section-padding {
+    padding-block: 60px;
+  }
+}
+
+@media (max-width:640px) {
+  .section-padding {
+    padding-block: 48px;
+  }
+}
+
+@layer base {
+  .img-fluid {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* =========================
+   LENIS SMOOTH SCROLL
+========================= */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header-section {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  transition: background .3s ease;
+  z-index: 9999;
+}
+
+.header-section.is-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  transition: height 0.5s ease;
+  position: relative;
+}
+
+.header-section.is-sticky .header {
+  height: 70px;
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav {
+  display: flex;
+  gap: 16px;
+}
+
+.nav a {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 9px 24px;
+  color: #fff;
+  background: transparent;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+.nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #4c4687, #ffffff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: #fff;
+  color: #111827;
+}
+
+/* nav text animation */
+.nav-text {
+  position: relative;
+  display: block;
+  height: 24px;
+  overflow: hidden;
+}
+
+.nav-text span {
+  display: block;
+  transition: transform .5s cubic-bezier(.76, 0, .24, 1);
+}
+
+.nav-text span:first-child {
+  transform: translateY(0%);
+}
+
+.nav-text span:last-child {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(100%);
+}
+
+.nav a:hover .nav-text span:first-child,
+.nav a.active .nav-text span:first-child {
+  transform: translateY(-100%);
+}
+
+.nav a:hover .nav-text span:last-child,
+.nav a.active .nav-text span:last-child {
+  transform: translateY(0%);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.header .logo {
+  max-width: 215px;
+}
+
+/* =========================
+   CTA BUTTON (UNIFIED)
+========================= */
+
+.header-cta-btn,
+.cta-btn-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 8px;
+}
+
+/* header CTA */
+.header-cta-btn {
+  font-size: 14px;
+  background: var(--color-yellow);
+  color: var(--color-black);
+  padding: 10px 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 22px;
+}
+
+/* label */
+.cta-btn-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: filter 0.3s ease;
+}
+
+/* hover effect */
+.cta-btn-hover:hover .cta-btn-label {
+  color: #111827;
+}
+
+.cta-btn-label img {
+  transition: filter 0.3s ease;
+}
+
+.cta-btn-hover:hover .cta-btn-label img {
+  filter: brightness(0);
+}
+
+/* flair animation layer */
+.cta-btn-flair {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform: scale(0);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.cta-btn-flair::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #FFFFFF;
+  transform: translate(-50%, -50%);
+}
+
+/* For Transparent button */
+.cta-btn-hover-tomato .cta-btn-flair::before {
+  background: #E3544C;
+  transition: filter 0.3s ease;
+}
+
+.cta-btn-hover-tomato:hover .cta-btn-label {
+  color: #ffffff;
+  transition: filter 0.3s ease;
+}
+
+.cta-btn-hover-tomato:hover .cta-btn-label img {
+  filter: brightness(0) invert(1);
+  transition: filter 0.3s ease;
+}
+
+/* =========================
+   HAMBURGER / MOBILE MENU
+========================= */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(180deg, #2C2652 0%, #6B53FF 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 100px 30px;
+  gap: 25px;
+  z-index: 1000;
+}
+
+.mobile-menu a {
+  color: white;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+/* =========================
+   MARQUEE
+========================= */
+
+.marquee {
+  position: relative;
+  z-index: 1100;
+}
+
+.heading-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: scroll 18s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee:hover .heading-marquee-track {
+  animation-play-state: paused;
+}
+
+.dot-icon {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* =========================
+   GRID BG
+========================= */
+
+.section-grid-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.section-grid-cell {
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+
+/* FAQ container */
+.faq-icon {
+  position: relative;
+}
+
+.faq-icon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  transform-origin: center;
+}
+
+/* default state */
+.icon-up {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+
+.icon-down {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* active state */
+.faq-item.is-active .icon-up {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.faq-item.is-active .icon-down {
+  opacity: 0;
+  transform: scale(0.6) rotate(90deg);
+}
+
+.faq-trigger span {
+  transition:
+    font-size 0.3s ease,
+    color 0.3s ease,
+    font-weight 0.3s ease;
+}
+
+/* Active border */
+.faq-item.is-active {
+  border-color: #28384F;
+}
+
+.faq-item.is-active .faq-trigger span {
+  font-size: 24px;
+}
+
+.mask-track {
+  transition: transform 0.35s ease;
+}
+
+.filter-btn:hover .mask-track {
+  transform: translateY(-50%);
+}
+
+
+/* FOOTER  */
+.site-footer {
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.site-footer .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Grid Layout for Main Content */
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr 1.8fr 3.5fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+/* Navigation Columns styling */
+.footer-col h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 130%;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 14px;
+  font-weight: 400;
+  line-height: 150%;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+
+/* Checkmark Custom Styling */
+.checkmark-list li {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.checkmark-item a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.checkmark-item a:hover {
+  color: #E3544C;
+  transform: translateX(5px);
+}
+
+.check-icon {
+  width: 18px;
+  /* adjust as needed */
+  height: 18px;
+  flex-shrink: 0;
+  /* prevents icon from shrinking */
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Profile / Bio Column styling */
+.footer-profile-col h2 {
+  font-size: 40px;
+  font-weight: 500;
+  font-family: 'Aonic Med';
+}
+
+.footer-profile-col .subtitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 150%;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-family: 'Clash Grotesk' !important;
+  margin-bottom: 24px;
+}
+
+.footer-profile-col .description {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 150%;
+  color: #ffffff;
+  opacity: 0.7;
+  margin-bottom: 25px;
+  max-width: 572px;
+}
+
+
+.footer-profile-col .subtext {
+  display: block;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 400;
+  line-height: 150%;
+  opacity: 0.7;
+  margin-top: 16px;
+}
+
+/* Bottom Bar Footer Styling */
+.footer-bottom {
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+  padding-top: 32px;
+  padding-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #ffffff;
+}
+
+.footer-bottom-left,
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-bottom-right a {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 150%;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-right a:hover {
+  color: #E3544C;
+}
+
+.bullet {
+  color: white;
+  font-size: 14px;
+}
+
+
+/* =========================
+   EXTRA ANIMATIONS
+========================= */
+
+.electron-rotate {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================================================
+   RESPONSIVE
+======================================================================================== */
+
+@media (max-width: 1023px) {
+  .header .logo {
+    max-width: 170px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+
+  .nav a {
+    font-size: 14px;
+    padding: 9px 20px;
+    letter-spacing: 1.4px;
+  }
+
+  .header-cta-btn {
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 992px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+}
+
+@media (max-width: 767px) {
+
+  .nav,
+  .header-cta-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .header .logo {
+    max-width: 160px;
+  }
+
+  .header-section.is-sticky .header {
+    height: 50px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+
+  .footer-bottom-left,
+  .footer-bottom-right {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .footer-bottom-left,
+  .footer-bottom-right {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .bullet {
+    display: none;
+  }
+
+  .footer-col h3 {
+    font-size: 20px;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 12px;
+  }
+
+  .checkmark-item a {
+    gap: 6px;
+  }
+
+  .footer-profile-col h2 {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-col h3 {
+    font-size: 18px;
+    line-height: 100%;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-col ul li {
+    line-height: 130%;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .checkmark-item a {
+    gap: 4px;
+  }
+
+  .footer-profile-col h2 {
+    font-size: 30px;
+  }
+
+  .footer-profile-col .subtitle {
+    font-size: 14px;
+    line-height: 130%;
+    margin-bottom: 18px;
+  }
+
+  .footer-profile-col .description {
+    font-size: 14px;
+    line-height: 130%;
+    opacity: 0.7;
+    margin-bottom: 15px;
+  }
+
+  .footer-profile-col .subtext {
+    font-size: 14px;
+    line-height: 130%;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 25px;
+    padding-bottom: 25px;
+    font-size: 12px;
+    line-height: 130%;
+  }
+
+  .footer-bottom-right a {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 130%;
+  }
+
+  .footer-main {
+    margin-bottom: 30px;
+  }
+
+  .faq-icon {
+    position: relative;
+  }
+
+  .faq-item.is-active .faq-trigger span {
+    font-size: 18px;
+  }
+}
