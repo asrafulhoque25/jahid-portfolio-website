@@ -218,6 +218,12 @@ html.lenis body {
   position: relative;
 }
 
+@media (max-width:640px) {
+  .header{
+    height: 60px;
+  }
+}
+
 .header-section.is-sticky .header {
   height: 70px;
 }
@@ -406,9 +412,9 @@ html.lenis body {
 
 .hamburger span {
   width: 28px;
-  height: 3px;
+  height: 2px;
   background: white;
-  border-radius: 2px;
+  border-radius: 0px;
 }
 
 .mobile-menu {
@@ -420,10 +426,12 @@ html.lenis body {
   background: linear-gradient(180deg, #2C2652 0%, #6B53FF 100%);
   display: flex;
   flex-direction: column;
-  padding: 100px 30px;
-  gap: 25px;
+  padding: 100px 20px;
+  gap: 16px;
   z-index: 1000;
 }
+
+
 
 .mobile-menu a {
   color: white;
@@ -678,8 +686,11 @@ html.lenis body {
   display: flex;
   align-items: center;
   gap: 10px;
+  
 }
-
+.footer-bottom-right{
+  flex-wrap:nowrap;
+}
 .footer-bottom-right a {
   font-size: 14px;
   font-weight: 500;
@@ -770,7 +781,7 @@ html.lenis body {
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .footer-main {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
@@ -781,6 +792,11 @@ html.lenis body {
   .footer-bottom-right {
     flex-direction: column;
     gap: 5px;
+  }
+  .footer-bottom-right{
+    flex-direction: row !important;
+     gap: 12px !important;
+     margin-top: 10px;
   }
 
   .footer-bottom {
@@ -805,6 +821,7 @@ html.lenis body {
 
   .footer-col ul li {
     margin-bottom: 12px;
+    font-size: 14px;
   }
 
   .checkmark-item a {
@@ -812,11 +829,11 @@ html.lenis body {
   }
 
   .footer-profile-col h2 {
-    font-size: 35px;
+    font-size: 26px;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 640px) {
   .footer-main {
     grid-template-columns: 1fr;
   }
@@ -853,7 +870,8 @@ html.lenis body {
   .footer-profile-col .description {
     font-size: 14px;
     line-height: 130%;
-    opacity: 0.7;
+    opacity: 100;
+    font-weight: 400;
     margin-bottom: 15px;
   }
 

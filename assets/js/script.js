@@ -50,7 +50,7 @@ if (hamburger && mobileMenu && spans.length >= 3) {
       // Animate hamburger to X
       gsap.to(spans[0], {
         rotate: 45,
-        y: 8,
+        y: 6.2,
         duration: 0.3
       });
 
